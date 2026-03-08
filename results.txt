@@ -1,0 +1,37 @@
+Instructions : Drop all columns except Age, and train an xgboost model
+
+Plan         :
+{
+    "drop_columns": [
+        "PassengerId",
+        "Survived",
+        "Pclass",
+        "Name",
+        "Sex",
+        "SibSp",
+        "Parch",
+        "Ticket",
+        "Fare",
+        "Cabin",
+        "Embarked"
+    ],
+    "keep_columns": [],
+    "fill_missing": "mean",
+    "encode_categoricals": false,
+    "scale_features": false,
+    "model": "gradient_boosting",
+    "hyperparams": {}
+}
+
+Model     : gradient_boosting
+
+Confusion Matrix (rows = actual, cols = predicted):
+--
+   103     7
+    63     6
+--
+
+Accuracy  : 60.9%
+F1        : 0.1463
+Precision : 0.4615
+Recall    : 0.0870

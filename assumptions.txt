@@ -1,0 +1,41 @@
+ASSUMPTIONS
+===========
+
+1. Input instructions are valid, written in English, and relevant to the
+   Titanic dataset. No input validation or language detection is performed.
+
+2. All models are supported by scikit-learn. Because xgboost is not always
+   available as a separate package, "xgboost" instructions are mapped to
+   sklearn's GradientBoostingClassifier, which implements the same algorithm.
+
+3. The agent knows the Titanic data structure in advance. The LLM system
+   prompt lists all column names so it can resolve references like "Age" or
+   "Pclass" unambiguously.
+
+4. The target column is always "Survived" (binary: 0 / 1). The agent never
+   drops it and always uses it as the label.
+
+5. Three columns (PassengerId, Name, Ticket) are always removed before
+   training because they are identifiers with no predictive value.
+
+6. The "Cabin" column is always dropped because more than 77 % of its values
+   are missing, making imputation unreliable.
+
+7. Categorical columns (Sex, Embarked) are label-encoded by default. The LLM
+   plan can disable this via encode_categoricals=false, but that would cause
+   sklearn to raise an error — so in practice it should stay true.
+
+8. Missing numeric values are filled with the column mean by default.
+   The user can request median, mode, or row-drop via their instruction.
+
+9. The train/test split is fixed at 80/20 with random_state=42 and
+   stratify=y to ensure a balanced class distribution in both splits.
+
+10. Hyperparameters not mentioned by the user fall back to sensible defaults
+    (e.g. n_estimators=100, max_iter=1000 for LogisticRegression).
+
+11. A valid GROQ_API_KEY must be exported as an environment variable before
+    running the script. The script exits with an error message if it is missing.
+
+12. The llama-3.3-70b-versatile model on Groq is used because it is free, fast, and
+    follows JSON formatting instructions reliably at temperature=0.
